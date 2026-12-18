@@ -3,7 +3,7 @@
 var Q=new URLSearchParams(location.search);
 var NONCE=Q.get('n')||'227190-n1';
 var WHO=Q.get('who')||'x';
-var TOKEN='ddf77c3d0924147b6c7b74a48de04558.oob.dreamxy.net';
+var TOKEN=Q.get('tok')||'2aff4968f03beeb4c4bb91e05ff3c865.oob.dreamxy.net';
 var out=[];
 function L(s){out.push(String(s).slice(0,300));try{document.getElementById('o').textContent=out.join('\n');}catch(e){}}
 function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
