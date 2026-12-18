@@ -16,6 +16,6 @@ if(A){
   try{A.postMessage(JSON.stringify({action:'get_topup_payload'}));L('pm get_topup_payload sent');}catch(e){L('pm3ERR='+e);}
   setTimeout(function(){try{A.postMessage(JSON.stringify({action:'payment_in_progress'}));L('pm payment_in_progress sent');}catch(e){}},1500);
   setTimeout(function(){try{A.postMessage(JSON.stringify({action:'request_top_up'}));L('pm request_top_up sent');}catch(e){}},3000);
-  setTimeout(function(){L('t5 state: '+document.visibilityState+' href='+location.href.slice(0,60)));},5000);
+  setTimeout(function(){L('t5 state: '+document.visibilityState+' href='+location.href.slice(0,60));},5000);
 }
 </script></body></html>
