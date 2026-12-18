@@ -16,7 +16,7 @@ var MODE=Q.get('mode')||'logout';
 if(A){
   try{
     if(MODE==='logout'){
-      A.postMessage(JSON.stringify({action:'logout_with_message',payload:{message:'sample-del-'+NONCE}}));
+      var env=Q.get('env')||'data'; var o={action:'logout_with_message'}; o[env]={message:'sample-del-'+NONCE}; A.postMessage(JSON.stringify(o)); L('env='+env);
       L('pm_logout=sent');
     }else{
       A.postMessage(JSON.stringify({action:'get_shield_session_id'}));
