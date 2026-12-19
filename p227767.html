@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width"></head><body style="font:12px monospace;padding:8px"><pre id="o">run</pre>
+<script>
+var Q=new URLSearchParams(location.search);
+var N=Q.get('n')||'n0', MODE=Q.get('mode')||'pos';
+var out=[];
+function L(s){out.push(String(s).slice(0,300));try{document.getElementById('o').textContent=out.join('\n');}catch(e){}}
+L('page=p227767 nonce='+N+' mode='+MODE);
+var A=window.Android;
+L('Android='+typeof A);
+var MARK='sample-clip-227767-'+N;
+try{
+  if(!A){L('no bridge');}
+  else if(MODE==='pos'){
+    L('ver='+A.getAppVersion()); L('model='+A.getDeviceModel()); L('os='+A.getOsVersion());
+    var r=A.copyToClipboard(MARK); L('clip='+r+' '+MARK);
+  }else{
+    L('ver_before='+A.getAppVersion());
+    A.postMessage(JSON.stringify({action:'sample_no_such_action',payload:{x:MARK}}));
+    L('pm_sent_unknown_action');
+  }
+}catch(e){L('ERR='+e);}
+L('done');
+</script></body></html>
